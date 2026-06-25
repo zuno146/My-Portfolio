@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Skills</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background-color: #ffffff;
+        }
+
+        /* NAVBAR */
+
+        .nav{
+            height: 70px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            background-color: #f5f0ff;
+            border-bottom: 2px solid #d8c4ff;
+            box-shadow: 0px 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+        }
+
+        .nav h1{
+            font-family: Arial, Helvetica, sans-serif;
+            color: #7c3aed;
+            font-size: 30px;
+        }
+
+        .nav a{
+            text-decoration: none;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #374151;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        .nav a:hover{
+            color: #7c3aed;
+        }
+
+        /* SKILLS SECTION */
+
+        .about{
+            width: 85%;
+            margin: 60px auto;
+            background-color: #f5f0ff;
+            border: 3px solid #c4b5fd;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .about h1{
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #5b21b6;
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .about h2{
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #7c3aed;
+            margin-bottom: 50px;
+            font-size: 28px;
+        }
+
+        .skills{
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* SKILL CARDS */
+
+        .skill1,
+        .skill2,
+        .skill3{
+            width: 300px;
+            min-height: 230px;
+            background-color: #ede9fe;
+            border: 3px solid #c4b5fd;
+            border-radius: 20px;
+            text-align: center;
+            padding: 30px 20px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.08);
+            transition: 0.4s;
+        }
+
+        .skill1:hover,
+        .skill2:hover,
+        .skill3:hover{
+            transform: translateY(-8px);
+            border-color: #7c3aed;
+            background-color: #faf5ff;
+        }
+
+        .skills h3{
+            font-family: Arial, Helvetica, sans-serif;
+            color: #5b21b6;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .skills p{
+            font-family: Arial, Helvetica, sans-serif;
+            color: #4b5563;
+            font-size: 18px;
+            line-height: 30px;
+        }
+
+        /* FOOTER */
+
+        .foot{
+            height: 220px;
+            background: linear-gradient(to right, #f5f0ff, #ede9fe);
+            border-top: 3px solid #c4b5fd;
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 70px;
+        }
+
+        .foot h1{
+            font-family: Arial, Helvetica, sans-serif;
+            color: #5b21b6;
+            font-size: 34px;
+            line-height: 50px;
+        }
+
+        .foot p{
+            margin-top: 20px;
+            font-size: 15px;
+            color: #6b7280;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="nav">
+
+        <h1>My Portfolio</h1>
+
+        <a href="about.html">About Me</a>
+        <a href="index.html">Home</a>
+        <a href="projects.html" target="_blank">My Projects</a>
+        <a href="contact.html" >Contact Me</a>
+
+    </div>
+
+    <!-- SKILLS SECTION -->
+
+    <div class="about">
+
+        <h1>My Skills</h1>
+
+        <h2>Skills & Learning Journey</h2>
+
+        <div class="skills">
+
+            <div class="skill1">
+                <h3>🎨 Graphic Designing</h3>
+                <p>
+                    Learned creative designing and editing skills from GFX Mentor.
+                </p>
+            </div>
+
+            <div class="skill2">
+                <h3>🎬 Video Editing</h3>
+                <p>
+                    Learned video editing from Bano Qabil.
+                </p>
+            </div>
+
+            <div class="skill3">
+                <h3>💻 Web Development</h3>
+                <p>
+                    Learning HTML, CSS & JavaScript from Bano Qabil.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="foot">
+
+        <h1>
+            <i>
+                “Let’s build <br>
+                something amazing <br>
+                together.”
+            </i>
+        </h1>
+
+        <p>Designed & Developed with ❤️ by Zunaira</p>
+
+    </footer>
+
+</body>
+</html>
