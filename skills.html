@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Skills</title>
+    <title>My Portfolio | My Skills</title>
 
     <style>
 
@@ -13,208 +13,672 @@
             box-sizing: border-box;
         }
 
-        body{
-            background-color: #ffffff;
-        }
+       body {
+    background: linear-gradient(
+        120deg,
+        #172746,
+        #243B60,
+        #1e3a66
+    );
 
-        /* NAVBAR */
+    font-family: Arial, Helvetica, sans-serif;
 
-        .nav{
-            height: 70px;
-            display: flex;
-            justify-content: space-evenly;
-            align-items: center;
-            background-color: #f5f0ff;
-            border-bottom: 2px solid #d8c4ff;
-            box-shadow: 0px 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-        }
+}
 
-        .nav h1{
-            font-family: Arial, Helvetica, sans-serif;
-            color: #7c3aed;
-            font-size: 30px;
-        }
+.navbar {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #101B35;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+}
 
-        .nav a{
-            text-decoration: none;
-            font-family: Arial, Helvetica, sans-serif;
-            color: #374151;
-            font-size: 17px;
-            transition: 0.3s;
-        }
+.logo {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    color: #ffffff;
+    font-weight: bold;
+}
 
-        .nav a:hover{
-            color: #7c3aed;
-        }
+.logo span {
+    color: #60A5FA;
+}
 
-        /* SKILLS SECTION */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
 
-        .about{
-            width: 85%;
-            margin: 60px auto;
-            background-color: #f5f0ff;
-            border: 3px solid #c4b5fd;
-            border-radius: 25px;
-            padding: 50px;
-            box-shadow: 0px 5px 15px rgba(0,0,0,0.08);
-        }
+.nav-links a {
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: #CBD5E1;
+    transition: 0.3s ease;
+}
 
-        .about h1{
-            text-align: center;
-            font-family: Arial, Helvetica, sans-serif;
-            color: #5b21b6;
-            font-size: 55px;
-            margin-bottom: 15px;
-        }
+.nav-links a:hover,
+.nav-links a.active {
+    color: #60A5FA;
+}
+/* MENU BUTTON */
 
-        .about h2{
-            text-align: center;
-            font-family: Arial, Helvetica, sans-serif;
-            color: #7c3aed;
-            margin-bottom: 50px;
-            font-size: 28px;
-        }
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
 
-        .skills{
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
+.menu-btn span {
+    display: block;
+    width: 27px;
+    height: 3px;
+    background-color: #ffffff;
+    margin: 5px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
 
-        /* SKILL CARDS */
+/* MOBILE NAVIGATION */
 
-        .skill1,
-        .skill2,
-        .skill3{
-            width: 300px;
-            min-height: 230px;
-            background-color: #ede9fe;
-            border: 3px solid #c4b5fd;
-            border-radius: 20px;
-            text-align: center;
-            padding: 30px 20px;
-            box-shadow: 0px 5px 15px rgba(0,0,0,0.08);
-            transition: 0.4s;
-        }
+@media screen and (max-width: 768px) {
 
-        .skill1:hover,
-        .skill2:hover,
-        .skill3:hover{
-            transform: translateY(-8px);
-            border-color: #7c3aed;
-            background-color: #faf5ff;
-        }
+    .navbar {
+        padding: 0 5%;
+    }
 
-        .skills h3{
-            font-family: Arial, Helvetica, sans-serif;
-            color: #5b21b6;
-            font-size: 28px;
-            margin-bottom: 20px;
-        }
+    .menu-btn {
+        display: block;
+    }
 
-        .skills p{
-            font-family: Arial, Helvetica, sans-serif;
-            color: #4b5563;
-            font-size: 18px;
-            line-height: 30px;
-        }
+    .nav-links {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background-color: #101B35;
 
-        /* FOOTER */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
 
-        .foot{
-            height: 220px;
-            background: linear-gradient(to right, #f5f0ff, #ede9fe);
-            border-top: 3px solid #c4b5fd;
-            text-align: center;
-            padding-top: 40px;
-            margin-top: 70px;
-        }
+        padding: 25px 0;
 
-        .foot h1{
-            font-family: Arial, Helvetica, sans-serif;
-            color: #5b21b6;
-            font-size: 34px;
-            line-height: 50px;
-        }
+        display: none;
+    }
 
-        .foot p{
-            margin-top: 20px;
-            font-size: 15px;
-            color: #6b7280;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+    .nav-links.show {
+        display: flex;
+    }
+
+}
+.skills-hero {
+    min-height: 55vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.skills-hero-content {
+    max-width: 800px;
+}
+
+.skills-tag {
+    color: #60A5FA;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.skills-hero h1 {
+    color: #FFFFFF;
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.skills-hero h1 span {
+    color: #60A5FA;
+}
+
+.skills-hero-content p:last-child {
+    color: #CBD5E1;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .skills-hero h1 {
+        font-size: 40px;
+    }
+
+    .skills-hero-content p:last-child {
+        font-size: 16px;
+    }
+}
+        .skills-section {
+    padding: 70px 8%;
+}
+
+.skills-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.skills-heading p:first-child {
+    color: #60A5FA;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.skills-heading h2 {
+    color: #FFFFFF;
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.skills-heading h2 span {
+    color: #60A5FA;
+}
+
+.skills-heading p:last-child {
+    color: #CBD5E1;
+    font-size: 16px;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.skill-card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: 15px;
+    padding: 30px;
+    transition: 0.3s ease;
+}
+
+.skill-card h3 {
+    color: #60A5FA;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.skill-card p {
+    color: #CBD5E1;
+    line-height: 1.7;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    background: rgba(96, 165, 250, 0.12);
+    border-color: #60A5FA;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-heading h2 {
+        font-size: 30px;
+    }
+}
+        /* Skills section decoration */
+.skills-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Background glowing circles */
+.skills-section::before,
+.skills-section::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: rgba(59, 130, 246, 0.12);
+    filter: blur(70px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.skills-section::before {
+    top: 5%;
+    left: -100px;
+}
+
+.skills-section::after {
+    bottom: 0;
+    right: -100px;
+}
+
+/* Heading animation */
+.skills-heading {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s ease;
+}
+
+.skills-heading.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Cards animation */
+.skill-card {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.skill-card.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Card hover decoration */
+.skill-card.glow {
+    border-color: #60A5FA;
+    box-shadow: 0 0 25px rgba(96, 165, 250, 0.25);
+}
+
+/* Background floating animation */
+.skills-section.decorated::before {
+    animation: floatGlow 7s ease-in-out infinite alternate;
+}
+
+.skills-section.decorated::after {
+    animation: floatGlow 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatGlow {
+    from {
+        transform: translateY(-20px) scale(0.9);
+    }
+
+    to {
+        transform: translateY(30px) scale(1.15);
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .skills-heading,
+    .skill-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .skills-section.decorated::before,
+    .skills-section.decorated::after {
+        animation: none;
+    }
+}
+        .footer {
+    background-color: #101B35;
+    padding: 60px 10% 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* FOOTER CONTAINER */
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 40px;
+}
+
+/* FOOTER BOX */
+
+.footer-box h2 {
+    color: #ffffff;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.footer-box h2 span {
+    color: #60A5FA;
+}
+
+.footer-box h3 {
+    color: #ffffff;
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+.footer-box p {
+    color: #CBD5E1;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* QUICK LINKS */
+
+.footer-box ul {
+    list-style: none;
+}
+
+.footer-box ul li {
+    margin-bottom: 13px;
+}
+
+.footer-box ul li a {
+    text-decoration: none;
+    color: #CBD5E1;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.footer-box ul li a:hover {
+    color: #60A5FA;
+    padding-left: 5px;
+}
+
+/* SOCIAL LINKS */
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.social-links a {
+    color: #CBD5E1;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #60A5FA;
+}
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+    border-top: 1px solid #334155;
+    padding-top: 22px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #94A3B8;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* RESPONSIVE FOOTER */
+
+@media screen and (max-width: 768px) {
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        text-align: center;
+    }
+
+    .social-links {
+        align-items: center;
+    }
+
+    .footer {
+        padding: 45px 7% 20px;
+    }
+
+}
+
 
     </style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+<nav class="navbar">
 
-    <div class="nav">
+    <h1 class="logo">My Portfolio<span>.</span></h1>
 
-        <h1>My Portfolio</h1>
-
+    <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
         <a href="about.html">About Me</a>
-        <a href="index.html">Home</a>
-        <a href="projects.html" target="_blank">My Projects</a>
-        <a href="contact.html" >Contact Me</a>
-
+        <a href="skills.html">My Skills</a>
+        <a href="projects.html">My Projects</a>
+        <a href="contact.html">Contact Me</a>
     </div>
 
-    <!-- SKILLS SECTION -->
+    <!-- MENU BUTTON -->
 
-    <div class="about">
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
 
-        <h1>My Skills</h1>
+</nav>
 
-        <h2>Skills & Learning Journey</h2>
 
-        <div class="skills">
 
-            <div class="skill1">
-                <h3>🎨 Graphic Designing</h3>
-                <p>
-                    Learned creative designing and editing skills from GFX Mentor.
-                </p>
-            </div>
+   <section class="skills-hero">
+    <div class="skills-hero-content">
+        <p class="skills-tag">WHAT I CAN DO</p>
 
-            <div class="skill2">
-                <h3>🎬 Video Editing</h3>
-                <p>
-                    Learned video editing from Bano Qabil.
-                </p>
-            </div>
+        <h1>My <span>Skills</span></h1>
 
-            <div class="skill3">
-                <h3>💻 Web Development</h3>
-                <p>
-                    Learning HTML, CSS & JavaScript from Bano Qabil.
-                </p>
+        <p>
+            I am continuously learning and improving my skills in
+            coding, web development. I also enjoy making creative design and editing video.
+            Every new project helps me grow as a developer.
+        </p>
+    </div>
+</section>
+    <section class="skills-section">
+    <div class="skills-heading">
+        <p>MY EXPERTISE</p>
+        <h2>Skills that I Am <span>Learning</span></h2>
+        <p>Here are some of the skills I am developing through practice and projects.</p>
+    </div>
+
+    <div class="skills-container">
+
+        <div class="skill-card">
+            <h3>HTML</h3>
+            <p>Creating the structure and content of websites.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>CSS</h3>
+            <p>Designing beautiful layouts, colours, and responsive websites.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>JavaScript</h3>
+            <p>Adding interactive features and functionality to websites.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Web Design</h3>
+            <p>Creating attractive and user-friendly website designs.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Graphic Design</h3>
+            <p>Exploring creativity through visual designs and graphics.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Video Editing</h3>
+            <p>Creating and editing videos with creative transitions, effects, and storytelling.</p>
+        </div>
+
+    </div>
+</section>
+    <!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- BRAND -->
+
+        <div class="footer-box">
+
+            <h2>My Portfolio<span>.</span></h2>
+
+            <p>
+                A student, creative learner and aspiring
+                web developer passionate about technology
+                and building creative projects.
+            </p>
+
+        </div>
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-box">
+
+            <h3>Quick Links</h3>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="skills.html">My Skills</a></li>
+                <li><a href="projects.html">My Projects</a></li>
+                <li><a href="contact.html">Contact Me</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- CONTACT -->
+
+        <div class="footer-box">
+
+            <h3>Get In Touch</h3>
+
+            <p>Let's connect and share ideas!</p>
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/zunaira-khan-93145540b/" target="_blank">LinkedIn</a>
+
+                <a href="https://github.com/zuno146" target="_blank">GitHub</a>
+
             </div>
 
         </div>
 
     </div>
 
-    <!-- FOOTER -->
 
-    <footer class="foot">
+    <!-- COPYRIGHT -->
 
-        <h1>
-            <i>
-                “Let’s build <br>
-                something amazing <br>
-                together.”
-            </i>
-        </h1>
+    <div class="footer-bottom">
 
-        <p>Designed & Developed with ❤️ by Zunaira</p>
+        <p>
+            © 2026 My Portfolio. All Rights Reserved.
+        </p>
 
-    </footer>
+        <p>
+            Designed & Developed with ❤️ by Zunaira
+        </p>
 
+    </div>
+
+</footer>
+
+<script>
+    const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function () {
+
+    navLinks.classList.toggle("show");
+
+    const isOpen = navLinks.classList.contains("show");
+
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+});
+    <script>
+    // Select the complete skills section
+    const skillsSection = document.querySelector(".skills-section");
+
+    const skillsHeading = document.querySelector(".skills-heading");
+
+    const skillCards = document.querySelectorAll(".skill-card");
+
+    // Activate background decoration
+    skillsSection.classList.add("decorated");
+
+    // Reveal heading and cards on scrolling
+    const skillsObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+
+                if (entry.target === skillsSection) {
+                    skillsHeading.classList.add("show");
+
+                    skillCards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.classList.add("show");
+                        }, index * 150);
+                    });
+
+                    skillsObserver.unobserve(entry.target);
+                }
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    skillsObserver.observe(skillsSection);
+
+    // Card hover glow
+    skillCards.forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+            card.classList.add("glow");
+        });
+
+        card.addEventListener("mouseleave", () => {
+            card.classList.remove("glow");
+        });
+    });
+</script>
+</script>
 </body>
 </html>
