@@ -633,52 +633,43 @@ menuBtn.addEventListener("click", function () {
     );
 
 });
-    <script>
-    // Select the complete skills section
-    const skillsSection = document.querySelector(".skills-section");
+   
+   // SKILLS SECTION DECORATION
 
-    const skillsHeading = document.querySelector(".skills-heading");
+const skillsSection = document.querySelector(".skills-section");
 
-    const skillCards = document.querySelectorAll(".skill-card");
+const skillsHeading = document.querySelector(".skills-heading");
 
-    // Activate background decoration
-    skillsSection.classList.add("decorated");
+const skillCards = document.querySelectorAll(".skill-card");
 
-    // Reveal heading and cards on scrolling
-    const skillsObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
+// Activate background decoration
+skillsSection.classList.add("decorated");
 
-                if (entry.target === skillsSection) {
-                    skillsHeading.classList.add("show");
+// Show heading
+skillsHeading.classList.add("show");
 
-                    skillCards.forEach((card, index) => {
-                        setTimeout(() => {
-                            card.classList.add("show");
-                        }, index * 150);
-                    });
+// Reveal cards one by one
+skillCards.forEach((card, index) => {
 
-                    skillsObserver.unobserve(entry.target);
-                }
-            }
-        });
-    }, {
-        threshold: 0.15
+    setTimeout(() => {
+        card.classList.add("show");
+    }, index * 200);
+
+});
+
+// Card hover glow
+skillCards.forEach((card) => {
+
+    card.addEventListener("mouseenter", () => {
+        card.classList.add("glow");
     });
 
-    skillsObserver.observe(skillsSection);
-
-    // Card hover glow
-    skillCards.forEach((card) => {
-        card.addEventListener("mouseenter", () => {
-            card.classList.add("glow");
-        });
-
-        card.addEventListener("mouseleave", () => {
-            card.classList.remove("glow");
-        });
+    card.addEventListener("mouseleave", () => {
+        card.classList.remove("glow");
     });
-</script>
+
+});
+
 </script>
 </body>
 </html>
