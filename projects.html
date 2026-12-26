@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Projects</title>
+    <title>My Portfolio | My Projects</title>
 
     <style>
 
@@ -13,264 +13,1150 @@
             box-sizing: border-box;
         }
 
-        body{
-            background-color: #ffffff;
-        }
+body {
+    background: linear-gradient(
+        120deg,
+        #172746,
+        #243B60,
+        #1e3a66
+    );
+    font-family: Arial, Helvetica, sans-serif;
 
-        /* NAVBAR */
+}
+/* NAVBAR */
 
-        .nav{
-            height: 70px;
-            display: flex;
-            justify-content: space-evenly;
-            align-items: center;
-            background-color: #f5f0ff;
-            border-bottom: 2px solid #d8c4ff;
-            box-shadow: 0px 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+.navbar {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #101B35;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+}
 
-        .nav h1{
-            font-family: Arial, Helvetica, sans-serif;
-            color: #7c3aed;
-            font-size: 30px;
-        }
+.logo {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    color: #ffffff;
+    font-weight: bold;
+}
 
-        .nav a{
-            text-decoration: none;
-            font-family: Arial, Helvetica, sans-serif;
-            color: #374151;
-            font-size: 17px;
-            transition: 0.3s;
-        }
+.logo span {
+    color: #60A5FA;
+}
 
-        .nav a:hover{
-            color: #7c3aed;
-        }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
 
-        /* PROJECT SECTION */
+.nav-links a {
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: #CBD5E1;
+    transition: 0.3s ease;
+}
 
-        .about{
-            width: 85%;
-            margin: 60px auto;
-            background-color: #f5f0ff;
-            border: 3px solid #c4b5fd;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0px 5px 15px rgba(0,0,0,0.08);
-        }
+.nav-links a:hover,
+.nav-links a.active {
+    color: #60A5FA;
+}
+/* MENU BUTTON */
 
-        .about h1{
-            font-family: Arial, Helvetica, sans-serif;
-            text-align: center;
-            color: #5b21b6;
-            margin-bottom: 40px;
-            font-size: 38px;
-        }
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
 
-        /* PROJECT BOX */
+.menu-btn span {
+    display: block;
+    width: 27px;
+    height: 3px;
+    background-color: #ffffff;
+    margin: 5px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
 
-        .project{
-            background-color: white;
-            border: 2px solid #ddd6fe;
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 25px;
-            transition: 0.3s;
-        }
+/* MOBILE NAVIGATION */
 
-        .project:hover{
-            transform: translateY(-5px);
-            box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.15);
-        }
+@media screen and (max-width: 768px) {
 
-        /* PROJECT LINKS */
+    .navbar {
+        padding: 0 5%;
+    }
 
-        .project a{
-            font-family: Arial, Helvetica, sans-serif;
-            text-decoration: none;
-            color: #6d28d9;
-            font-size: 24px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
+    .menu-btn {
+        display: block;
+    }
 
-        .project a:hover{
-            color: #9333ea;
-            text-decoration: underline;
-        }
+    .nav-links {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background-color: #101B35;
 
-        /* PROJECT PARAGRAPH */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
 
-        .project p{
-            margin-top: 12px;
-            font-family: Arial, Helvetica, sans-serif;
-            color: #4b5563;
-            line-height: 28px;
-            font-size: 16px;
-        }
+        padding: 25px 0;
 
-        /* FOOTER */
+        display: none;
+    }
 
-        .foot{
-            height: 220px;
-            background: linear-gradient(to right, #f5f0ff, #ede9fe);
-            border-top: 3px solid #c4b5fd;
-            text-align: center;
-            padding-top: 40px;
-            margin-top: 60px;
-        }
+    .nav-links.show {
+        display: flex;
+    }
 
-        .foot h1{
-            font-family: Arial, Helvetica, sans-serif;
-            color: #5b21b6;
-            font-size: 34px;
-            line-height: 50px;
-        }
+}
 
-        .foot p{
-            margin-top: 20px;
-            font-size: 15px;
-            color: #6b7280;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+/* PROJECTS SECTION */
+.projects-section {
+    padding: 80px 8%;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
 
+/* Background Glow */
+.projects-section::before,
+.projects-section::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(59, 130, 246, 0.13);
+    filter: blur(80px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.projects-section::before {
+    top: 5%;
+    left: -120px;
+}
+
+.projects-section::after {
+    bottom: 5%;
+    right: -120px;
+}
+
+/* PROJECT HEADING */
+.projects-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 55px;
+}
+
+.projects-heading > p:first-child {
+    color: #60A5FA;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.projects-heading h1 {
+    color: #FFFFFF;
+    font-size: 45px;
+    margin-bottom: 18px;
+}
+
+.projects-heading h1 span {
+    color: #60A5FA;
+}
+
+.projects-heading > p:last-child {
+    color: #CBD5E1;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* PROJECT CARDS CONTAINER */
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+/* PROJECT CARD */
+.project-card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.4s ease;
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.project-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: #60A5FA;
+    box-shadow: 0 12px 35px rgba(59, 130, 246, 0.2);
+}
+
+/* PROJECT IMAGE */
+.project-image {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.08);
+}
+
+/* PROJECT CONTENT */
+.project-content {
+    padding: 25px;
+}
+
+.project-content h3 {
+    color: #FFFFFF;
+    font-size: 22px;
+    margin-bottom: 13px;
+}
+
+.project-content p {
+    color: #CBD5E1;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.project-content span {
+    display: block;
+    color: #60A5FA;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+/* PROJECT BUTTON */
+.project-content a {
+    display: inline-block;
+    text-decoration: none;
+    background: #3B82F6;
+    color: #FFFFFF;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.project-content a:hover {
+    background: #60A5FA;
+    color: #101B35;
+    transform: translateY(-3px);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 950px) {
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .projects-section {
+        padding: 60px 6%;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .projects-heading h1 {
+        font-size: 36px;
+    }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-image img {
+        transition: none;
+    }
+
+    .project-card {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+       /* FOOTER */
+
+.footer {
+    background-color: #101B35;
+    padding: 60px 10% 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* FOOTER CONTAINER */
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 40px;
+}
+
+/* FOOTER BOX */
+
+.footer-box h2 {
+    color: #ffffff;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.footer-box h2 span {
+    color: #60A5FA;
+}
+
+.footer-box h3 {
+    color: #ffffff;
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+.footer-box p {
+    color: #CBD5E1;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* QUICK LINKS */
+
+.footer-box ul {
+    list-style: none;
+}
+
+.footer-box ul li {
+    margin-bottom: 13px;
+}
+
+.footer-box ul li a {
+    text-decoration: none;
+    color: #CBD5E1;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.footer-box ul li a:hover {
+    color: #60A5FA;
+    padding-left: 5px;
+}
+
+/* SOCIAL LINKS */
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.social-links a {
+    color: #CBD5E1;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #60A5FA;
+}
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+    border-top: 1px solid #334155;
+    padding-top: 22px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #94A3B8;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* RESPONSIVE FOOTER */
+
+@media screen and (max-width: 768px) {
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        text-align: center;
+    }
+
+    .social-links {
+        align-items: center;
+    }
+
+    .footer {
+        padding: 45px 7% 20px;
+    }
+
+}
+
+/* ADMIN BUTTON */
+
+.admin-btn {
+    display: block;
+    margin: 25px auto 40px;
+    padding: 12px 28px;
+
+    background: linear-gradient(
+        120deg,
+        #3B82F6,
+        #60A5FA
+    );
+
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.admin-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(59, 130, 246, 0.35);
+}
+        /* ADMIN POPUP */
+
+.admin-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.admin-box {
+    width: 100%;
+    max-width: 400px;
+
+    background: #172746;
+    border: 1px solid #3B82F6;
+    border-radius: 18px;
+
+    padding: 35px;
+    text-align: center;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.admin-box h2 {
+    color: #FFFFFF;
+    margin-bottom: 15px;
+}
+
+.admin-box h2 span {
+    color: #60A5FA;
+}
+
+.admin-box p {
+    color: #CBD5E1;
+    margin-bottom: 20px;
+}
+
+.admin-box input {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid #60A5FA;
+    border-radius: 8px;
+
+    background: #101B35;
+    color: white;
+
+    outline: none;
+    margin-bottom: 15px;
+}
+
+.admin-box button {
+    padding: 12px 22px;
+    margin: 5px;
+
+    background: #3B82F6;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.admin-box button:hover {
+    background: #60A5FA;
+    color: #101B35;
+}
+
+.admin-box .close-btn {
+    background: transparent;
+    border: 1px solid #60A5FA;
+    color: #FFFFFF;
+}
+
+#passwordError {
+    color: #FF7777;
+    font-size: 14px;
+}
+        /* ADMIN DASHBOARD */
+
+.admin-dashboard {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+
+    background: rgba(0, 0, 0, 0.8);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.dashboard-box {
+    width: 100%;
+    max-width: 500px;
+
+    background: #172746;
+    border: 1px solid #3B82F6;
+    border-radius: 18px;
+
+    padding: 35px;
+
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.dashboard-box h2 {
+    color: #FFFFFF;
+    margin-bottom: 15px;
+}
+
+.dashboard-box h2 span {
+    color: #60A5FA;
+}
+
+.dashboard-box p {
+    color: #CBD5E1;
+    margin-bottom: 20px;
+}
+
+.dashboard-box input,
+.dashboard-box textarea {
+    width: 100%;
+    padding: 13px;
+
+    margin-bottom: 15px;
+
+    background: #101B35;
+    color: #FFFFFF;
+
+    border: 1px solid #60A5FA;
+    border-radius: 8px;
+
+    outline: none;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard-box textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.dashboard-box button {
+    padding: 12px 22px;
+    margin: 5px;
+
+    background: #3B82F6;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dashboard-box button:hover {
+    background: #60A5FA;
+    color: #101B35;
+}
+
+.dashboard-box .close-btn {
+    background: transparent;
+    border: 1px solid #60A5FA;
+    color: #FFFFFF;
+}
+
+#projectMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+        .saved-project-card {
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.saved-project-card .project-content {
+    width: 100%;
+}
     </style>
 
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+  <!-- NAVBAR -->
 
-    <div class="nav">
+<nav class="navbar">
 
-        <h1>My Portfolio</h1>
+    <h1 class="logo">My Portfolio<span>.</span></h1>
 
-        <a href="about.html" >About Me</a>
-        <a href="skills.html"> My Skills</a>
-        <a href="index.html">Home</a>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="skills.html">My Skills</a>
+        <a href="projects.html">My Projects</a>
         <a href="contact.html">Contact Me</a>
+    </div>
+
+    <!-- MENU BUTTON -->
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+</nav>
+<section class="projects-section">
+
+    <div class="projects-heading">
+        <p>MY RECENT WORK</p>
+        <h1>My <span>Projects</span></h1>
+        <p>
+            Here are some of the projects I have created while
+            learning web development and improving my skills.
+        </p>
+    </div>
+    <button class="admin-btn" onclick="openAdmin()">
+    ⚙ Admin
+</button>
+
+    <div class="projects-container">
+
+        <div class="project-card">
+            <div class="project-content">
+                <h3>All Programming Languages And Their Founders</h3>
+                <p>I created this website using HTML and CSS. This website shows programming languages and their founder names.</p>
+                <span>HTML • CSS</span>
+                <a href="https://zuno146.github.io/All-Programing-Language-And-Its-Founder-Name/" target="_blank">View Project</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-content">
+                <h3>Periodic Table And Its Importance</h3>
+                <p>I created this website using HTML and CSS. This website explains the periodic table and its importance.</p>
+                <span>HTML • CSS</span>
+                <a href="https://zuno146.github.io/Periodic-Table-And-Its-Importance/" target="_blank">View Project</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-content">
+                <h3>Tributers Website</h3>
+                <p>I created this website using Html and Css. In this website you will know about Quaid-e-Azam.</p>
+                <span>HTML • CSS</span>
+                <a href="https://zuno146.github.io/Tribute-Page/" target="_blank">View Project</a>
+            </div>
+        </div>
+
+        
+        <div class="project-card">
+            <div class="project-content">
+                <h3>Nature Website</h3>
+                <p>I created this website using Html and Css. In this website you will know about Nature.</p>
+                <span>HTML • CSS</span>
+                <a href="https://zuno146.github.io/Photo-Gallery/" target="_blank">View Project</a>
+            </div>
+        </div>
+
+              <div class="project-card">
+            <div class="project-content">
+                <h3>Calculator</h3>
+                <p>I created this calculator using HTML, CSS and Java Script. Enjoy my calculator by calculating numbers.</p>
+                <span>HTML • CSS • Java Script</span>
+                <a href="https://zuno146.github.io/Calculator/" target="_blank">View Project</a>
+            </div>
+        </div>
+
+                      <div class="project-card">
+            <div class="project-content">
+                <h3>Tic Tac Toe Game</h3>
+                <p>I created this game using HTML, CSS, and JavaScript. Play and enjoy this fun Tic Tac Toe game.</p>
+                <span>HTML • CSS • Java Script</span>
+                <a href="https://zuno146.github.io/Tic-Tac-Toe-Game/" target="_blank">View Project</a>
+            </div>
+        </div>
+
+                 <div class="project-card">
+            <div class="project-content">
+                <h3>The Test Of Git And GitHub</h3>
+                <p>I created this test using HTML, CSS, and JavaScript. In this test, you can check your knowledge about Git and GitHub.</p>
+                <span>HTML • CSS • Java Script</span>
+                <a href="https://zuno146.github.io/Brother-Test/" target="_blank">View Project</a>
+            </div>
+        </div>
+
+      <div class="project-card">
+            <div class="project-content">
+                <h3>Foodie Website</h3>
+                <p>I created this website using Html, Css and little Java Script. You will know how to make Restaurant-Website after seeing my website.</p>
+                <span>HTML • CSS • Java Script</span>
+                <a href="https://zuno146.github.io/Restaurant-Website/" target="_blank">View Project</a>
+            </div>
+        </div>
+        
+      <div class="project-card">
+            <div class="project-content">
+                <h3>Coders Website</h3>
+                <p>I created this website using Html, Css and little Java Script. You can learn programming languages by using my website.</p>
+                <span>HTML • CSS • Java Script</span>
+                <a href="https://zuno146.github.io/landing-page/" target="_blank">View Project</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-content">
+                <h3>PakWonders Website</h3>
+                <p>An informative website showcasing Pakistan's famous places, beautiful destinations, rich culture, and traditions. Visitors can explore the beauty of Pakistan through this website..</p>
+                <span>HTML • CSS • Java Script</span>
+                <a href="https://zuno146.github.io/new-website/" target="_blank">View Project</a>
+            </div>
+        </div>
+
+        
+    </div>
+
+</section>
+
+    <!-- ADMIN PASSWORD POPUP -->
+
+<div class="admin-popup" id="adminPopup">
+
+    <div class="admin-box">
+
+        <h2>Admin <span>Login</span></h2>
+
+        <p>Enter your password to continue.</p>
+
+        <input
+            type="password"
+            id="adminPassword"
+            placeholder="Enter password"
+        >
+
+        <p id="passwordError"></p>
+
+        <button onclick="checkPassword()">
+            Login
+        </button>
+
+        <button class="close-btn" onclick="closeAdmin()">
+            Cancel
+        </button>
 
     </div>
 
-    <!-- PROJECT SECTION -->
+</div>
+    <!-- ADMIN DASHBOARD -->
 
-    <div class="about">
+<div class="admin-dashboard" id="adminDashboard">
 
-        <h1>My Projects</h1>
-        <div class="project">
+    <div class="dashboard-box">
 
-            <a href="https://zuno146.github.io/All-Programing-Language-And-Its-Founder-Name/" target="_blank">
-                All Programming Languages And Their Founders
-            </a>
+        <h2>Add New <span>Project</span></h2>
 
-            <p>
-                I created this website using HTML and CSS.
-                This website shows programming languages and their founder names.
-            </p>
+        <p>Enter your website details below.</p>
 
-        </div>
-                <div class="project">
+        <input
+            type="text"
+            id="projectName"
+            placeholder="Enter project name"
+        >
 
-            <a href="https://zuno146.github.io/Periodic-Table-And-Its-Importance/" target="_blank">
-                Periodic Table And Its Importance
-            </a>
+        <textarea
+            id="projectDescription"
+            placeholder="Enter project description"
+        ></textarea>
 
-            <p>
-                I created this website using HTML and CSS.
-                This website explains the periodic table and its importance.
-            </p>
-        </div>
-                <div class="project">
+        <input
+            type="url"
+            id="projectLink"
+            placeholder="Enter live website link (https://...)"
+        >
 
-            <a href="https://zuno146.github.io/Tribute-Page/" target="_blank">
-                Tributers Website
-            </a>
-            <p>
-                I created this website using Html and Css.
-                In this website you will know about Quaid-e-Azam.
-                
-            </p>
-        </div>
-                       <div class="project">
+        <button onclick="addProject()">
+            Add Project
+        </button>
 
-            <a href="https://zuno146.github.io/Photo-Gallery/" target="_blank">
-                Nature Website
-            </a>
-            <p>
-                I created this website using Html and Css.
-                In this website you will know about Nature.
-                
-            </p>
-        </div>
-        <div class="project">
-            <a href="https://zuno146.github.io/Calculator/" target="_blank">
-                Calculator
-            </a>
-            <p>
-                I created this calculator using HTML, CSS and JavaScript.
-                Enjoy my calculator by calculating numbers.
-            </p>
-        </div>
-        <div class="project">
-            <a href="https://zuno146.github.io/Tic-Tac-Toe-Game/" target="_blank">
-                Tic Tac Toe Game
-            </a>
-            <p>
-                I created this game using HTML, CSS, and JavaScript.
-                Play and enjoy this fun Tic Tac Toe game.
-            </p>
-        </div>
-        <div class="project">
-            <a href="https://zuno146.github.io/Brother-Test/" target="_blank">
-                The Test Of Git And GitHub
-            </a>
-            <p>
-                I created this test using HTML, CSS, and JavaScript.
-                In this test, you can check your knowledge about Git and GitHub.
-            </p>
-        </div>
-        <div class="project">
-            <a href="https://zuno146.github.io/Restaurant-Website/" target="_blank">
-                Foodie Website
-            </a>
-            <p>
-                I created this website using Html, Css And little Java Script.
-                You will know how to make Restaurant-Website after seeing my website.
-            </p>
-        </div>
-        <div class="project">
-            <a href="https://zuno146.github.io/landing-page/" target="_blank">
-                Coders Website
-            </a>
-            <p>
-                I created this website using Html, Css And little Java Script.
-                You can learn programming languages by using my websites.
-                
-            </p>
-        </div>
+        <button class="close-btn" onclick="closeDashboard()">
+            Close
+        </button>
+
+        <p id="projectMessage"></p>
+
     </div>
 
-    <!-- FOOTER -->
+</div>
+<!-- FOOTER -->
 
-    <footer class="foot">
+<footer class="footer">
 
-        <h1>
-            <i>
-                “Let’s build <br>
-                something amazing <br>
-                together.”
-            </i>
-        </h1>
+    <div class="footer-container">
+
+        <!-- BRAND -->
+
+        <div class="footer-box">
+
+            <h2>My Portfolio<span>.</span></h2>
+
+            <p>
+                A student, creative learner and aspiring
+                web developer passionate about technology
+                and building creative projects.
+            </p>
+
+        </div>
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-box">
+
+            <h3>Quick Links</h3>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="skills.html">My Skills</a></li>
+                <li><a href="projects.html">My Projects</a></li>
+                <li><a href="contact.html">Contact Me</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- CONTACT -->
+
+        <div class="footer-box">
+
+            <h3>Get In Touch</h3>
+
+            <p>Let's connect and share ideas!</p>
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/zunaira-khan-93145540b/" target="_blank">LinkedIn</a>
+
+                <a href="https://github.com/zuno146" target="_blank">GitHub</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- COPYRIGHT -->
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 My Portfolio. All Rights Reserved.
+        </p>
 
         <p>
             Designed & Developed with ❤️ by Zunaira
         </p>
 
-    </footer>
+    </div>
 
+</footer>
+<script>
+    // MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function () {
+
+    navLinks.classList.toggle("show");
+
+    const isOpen = navLinks.classList.contains("show");
+
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+});
+    
+// PROJECTS SECTION ANIMATION
+
+const projectsSection = document.querySelector(".projects-section");
+const projectsHeading = document.querySelector(".projects-heading");
+const projectCards = document.querySelectorAll(".project-card");
+
+// Reveal project heading
+projectsHeading.style.opacity = "0";
+projectsHeading.style.transform = "translateY(30px)";
+projectsHeading.style.transition = "0.8s ease";
+
+const projectsObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+
+            // Show heading
+            projectsHeading.style.opacity = "1";
+            projectsHeading.style.transform = "translateY(0)";
+
+            // Show cards one by one
+            projectCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add("show");
+                }, index * 180);
+            });
+
+            projectsObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
+
+projectsObserver.observe(projectsSection);
+
+// Card hover decoration
+projectCards.forEach((card) => {
+    card.addEventListener("mouseenter", () => {
+        card.style.boxShadow =
+            "0 15px 35px rgba(59, 130, 246, 0.25)";
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.style.boxShadow = "";
+    });
+});
+// OPEN ADMIN POPUP
+
+function openAdmin() {
+    document.getElementById("adminPopup").style.display = "flex";
+}
+
+// CLOSE ADMIN POPUP
+
+function closeAdmin() {
+    document.getElementById("adminPopup").style.display = "none";
+
+    document.getElementById("adminPassword").value = "";
+    document.getElementById("passwordError").textContent = "";
+}
+
+// CHECK PASSWORD
+
+function checkPassword() {
+
+    const password = document.getElementById("adminPassword").value;
+
+    if (password === "z1j") {
+
+        document.getElementById("passwordError").textContent = "";
+
+document.getElementById("adminPopup").style.display = "none";
+
+document.getElementById("adminDashboard").style.display = "flex";
+
+    } else {
+
+        document.getElementById("passwordError").textContent =
+            "Incorrect password! Please try again.";
+
+    }
+
+}
+    // CLOSE ADMIN DASHBOARD
+
+function closeDashboard() {
+    document.getElementById("adminDashboard").style.display = "none";
+}
+    // ADD NEW PROJECT
+
+function addProject() {
+
+    // DISPLAY SAVED PROJECTS
+
+function displayProjects() {
+
+    const container = document.querySelector(".projects-container");
+
+    const projects = JSON.parse(localStorage.getItem("myProjects")) || [];
+
+    // Remove previously generated cards
+
+    document.querySelectorAll(".saved-project-card").forEach(card => {
+        card.remove();
+    });
+
+    projects.forEach(project => {
+
+        const card = document.createElement("div");
+
+        card.className = "project-card saved-project-card show";
+
+        const content = document.createElement("div");
+        content.className = "project-content";
+
+        const heading = document.createElement("h3");
+        heading.textContent = project.name;
+
+        const description = document.createElement("p");
+        description.textContent = project.description;
+
+        const technology = document.createElement("span");
+        technology.textContent = "HTML • CSS • JavaScript";
+
+        const link = document.createElement("a");
+        link.href = project.link;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View Project";
+
+        content.append(heading, description, technology, link);
+        card.appendChild(content);
+
+        container.appendChild(card);
+    });
+}
+
+// LOAD PROJECTS WHEN PAGE OPENS
+
+document.addEventListener("DOMContentLoaded", displayProjects);
+    const name = document.getElementById("projectName").value.trim();
+
+    const description = document.getElementById("projectDescription").value.trim();
+
+    const link = document.getElementById("projectLink").value.trim();
+
+    const message = document.getElementById("projectMessage");
+
+    // Check empty fields
+
+    if (!name || !description || !link) {
+
+        message.textContent = "Please fill in all fields!";
+        message.style.color = "#FF7777";
+
+        return;
+    }
+
+    // Check website link
+
+    let validLink;
+
+    try {
+        validLink = new URL(link);
+    } catch {
+        message.textContent = "Please enter a valid website link!";
+        message.style.color = "#FF7777";
+        return;
+    }
+
+    if (validLink.protocol !== "https:" && validLink.protocol !== "http:") {
+        message.textContent = "Please enter a valid HTTP or HTTPS link!";
+        message.style.color = "#FF7777";
+        return;
+    }
+
+    // Create project object
+
+    const project = {
+        name: name,
+        description: description,
+        link: validLink.href
+    };
+
+    // Get existing projects
+
+    let projects = JSON.parse(localStorage.getItem("myProjects")) || [];
+
+    projects.push(project);
+
+    // Save projects
+
+    localStorage.setItem("myProjects", JSON.stringify(projects));
+
+    // Display updated projects
+
+    displayProjects();
+
+    // Clear input fields
+
+    document.getElementById("projectName").value = "";
+    document.getElementById("projectDescription").value = "";
+    document.getElementById("projectLink").value = "";
+
+    message.textContent = "Project added successfully!";
+    message.style.color = "#60A5FA";
+}
+</script>
 </body>
 </html>
